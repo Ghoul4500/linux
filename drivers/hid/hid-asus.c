@@ -1688,11 +1688,13 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
 	}
 
 	/*
-	 * The Zenbook Duo hotkey interface only has vendor collections, which
-	 * hid-input does not bind to on its own.
+	 * The Zenbook Duo and ROG Zephyrus Duo GX651AR hotkey interfaces only
+	 * have vendor collections, which hid-input does not bind to on its own.
 	 */
 	connect_mask = HID_CONNECT_DEFAULT;
-	if ((drvdata->quirks & QUIRK_ZENBOOK_DUO_KEYBOARD) && is_vendor)
+	if (is_vendor &&
+	    ((drvdata->quirks & QUIRK_ZENBOOK_DUO_KEYBOARD) ||
+	     hdev->product == USB_DEVICE_ID_ASUSTEK_ROG_NKEY_KEYBOARD3))
 		connect_mask |= HID_CONNECT_HIDINPUT_FORCE;
 
 	ret = hid_hw_start(hdev, connect_mask);
